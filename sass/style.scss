@@ -1,0 +1,648 @@
+@use "color";
+@use "breakpoints";
+
+body {
+  font-family: "Russo One", "Oswald", "Noto Sans JP", serif;
+  color: color.$cl-black;
+}
+body.is-fixed {
+  overflow: hidden;
+}
+
+// ボタン
+.button {
+  // インライン要素にdisplay: flex;を当てると、ブロック要素になる
+  display: flex;
+  align-items: center;
+  padding: 6px 10px 6px 36px;
+  // ブロック要素に中央揃えを当てたい時は、widthを当ててからmargin: 0 auto;
+  width: 220px;
+  margin: 0 auto;
+
+  &__icon {
+    width: 30px;
+    display: flex;
+    align-items: center;
+    svg {
+      width: 26px;
+      height: auto;
+    }
+  }
+
+  &--bg {
+    background-color: color.$white;
+    .button__text {
+      color: color.$bg-dark;
+    }
+  }
+
+  &--border {
+    border: 1px solid color.$white;
+    .button__text {
+      color: color.$white;
+    }
+  }
+  &--border-twitter {
+    background-color: color.$black;
+  }
+
+  &__icon-path {
+    fill: color.$white;
+    &--contact {
+      fill: color.$bg-dark;
+    }
+  }
+
+  &__text {
+    margin-left: 10px;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: color.$white;
+    line-height: 30px;
+  }
+}
+
+.header {
+  background-color: color.$bg-middle;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  width: 100%;
+
+  &__nav-item {
+    & + & {
+      margin-top: 24px;
+    }
+  }
+  &__container {
+    width: 100%;
+    position: relative;
+  }
+  &__logo {
+    display: inline-block;
+    padding: 14px 24px;
+    font-size: 20px;
+    color: color.$white;
+    font-family: "Permanent Marker", serif;
+  }
+  &__menu-button {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 30px;
+    height: 36px;
+    // 要素の内容がはみ出した場合、はみ出した部分を隠す
+    overflow: hidden;
+    // 文字の色を透明にする
+    color: transparent;
+    border: none;
+    cursor: pointer;
+    background: url(../img/bg_menu.png) center center no-repeat;
+    // 横幅100％ / 縦auto
+    background-size: 100% auto;
+
+    &.is-checked {
+      background: url(../img/bg_menu-close.png) center center no-repeat;
+      background-size: 100% auto;
+    }
+  }
+  &__contents {
+    // ドロワーの高さ 100vh 表示画面の大きさ100％の大きさで表示
+    //  - 88px ヘッダー最上部にあるロゴの高さの分を100vhから引いている。
+    height: calc(100vh - 86px);
+    border-top: 1px solid color.$white;
+    padding-top: 60px;
+    // ドロワーの初期状態を閉じた状態にしている
+    display: none;
+  }
+}
+
+// fv
+.fv {
+  position: relative;
+
+  &__container {
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  &__img {
+    width: 50%;
+  }
+  &__sq {
+    height: 100vh;
+    overflow: hidden;
+    object-fit: cover;
+  }
+  &__sq-left {
+    object-position: right;
+    width: 100%;
+  }
+  &__sq-right {
+    object-position: center;
+    width: 100%;
+  }
+
+  &__contents {
+    position: absolute;
+    bottom: 26px;
+    left: 0;
+    width: 100%;
+    height: 209px;
+    background: url(../img/sp/bg_fv.png) center center no-repeat;
+    background-size: 100% auto;
+    padding: 32px;
+  }
+
+  &__heading {
+  }
+  &__heading-main {
+    display: block;
+    font-size: 36px;
+    letter-spacing: 0.1em;
+  }
+  &__heading-sub {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}
+
+// section
+.section {
+  padding: 48px 0;
+  &__inner {
+    padding: 0 32px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  &__head {
+    display: flex;
+    // 子要素を縦並びにする
+    flex-direction: column;
+    margin-bottom: 32px;
+    &--center {
+      text-align: center;
+    }
+  }
+  &__head-main {
+    font-size: 40px;
+    letter-spacing: 0.1em;
+  }
+  &__head-sub {
+    font-size: 11px;
+  }
+  &__lead-text {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  &__contents {
+    margin-top: 40px;
+  }
+}
+:target {
+  scroll-margin-top: 88px; /* ヘッダーの高さ分を調整 */
+}
+
+// service
+.service {
+  background-color: color.$bg-service;
+  &__list {
+  }
+  &__item {
+    // border: 1px solid color.$cl-black;
+    box-shadow: 0 0 10px rgba(color.$black, 0.3);
+    padding: 46px 16px 24px;
+    & + & {
+      margin-top: 40px;
+    }
+  }
+  &__item-hp {
+    background: linear-gradient(
+        rgba(color.$white, 0.9),
+        rgba(color.$white, 0.8)
+      ),
+      url("../img/original/odan/laptop-593673_1280.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+  &__item-mt {
+    background: linear-gradient(
+        rgba(color.$white, 0.9),
+        rgba(color.$white, 0.8)
+      ),
+      url("../img/original/odan/tool-2820946_1280.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+  &__item-tk {
+    background: linear-gradient(
+        rgba(color.$white, 0.9),
+        rgba(color.$white, 0.8)
+      ),
+      url("../img/original/odan/notepad-1276779_1280.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+  &__item-img {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  &__item-name {
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  &__item-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+// works
+.works {
+  background-color: color.$bg-light;
+
+  &__list {
+  }
+  &__item {
+    & + & {
+      margin-top: 40px;
+    }
+  }
+  &__item-img {
+    margin-bottom: 12px;
+    img {
+      box-shadow: 0 4px 15px 0 rgba(color.$black, 0.15);
+    }
+  }
+  &__item-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  &__item-link {
+    font-size: 14px;
+    // テキストに下線を引く
+    text-decoration: underline;
+  }
+}
+
+// about
+.about {
+  background-color: color.$bg-about;
+  &__container {
+  }
+  &__img {
+    margin-bottom: 32px;
+    img {
+      box-shadow: 0 4px 15px 0 rgba(color.$black, 0.15);
+    }
+  }
+  &__text-contents {
+  }
+  &__text {
+    font-size: 16px;
+    line-height: 1.6;
+    & + & {
+      // この要素のfont-sizeが16pxなので、1emは16px
+      margin-top: 1em;
+    }
+  }
+}
+
+// Work Flow
+.flow {
+  background-color: color.$bg-light;
+  &__list {
+    margin-top: 64px;
+  }
+  &__item {
+    position: relative;
+    border: 1px solid color.$cl-border;
+    // top width bottom
+    padding: 46px 16px 24px;
+    & + & {
+      margin-top: 46px;
+    }
+  }
+  &__item-num {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    // 要素の横幅半分の大きさ分（ｰ50%）だけ左に戻す
+    transform: translate(-50%);
+    background-color: color.$bg-dark;
+    color: color.$white;
+    height: 48px;
+    width: 48px;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  &__item-img {
+    margin-bottom: 24px;
+    // 画像はインライン要素なので、text-align: center;で中央揃えにする
+    text-align: center;
+    img {
+    }
+  }
+  &__item-name {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  &__item-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+// message
+.message {
+  &__container {
+  }
+  &__img {
+    margin-bottom: 32px;
+    img {
+      box-shadow: 0 4px 15px 0 rgba(color.$black, 0.15);
+    }
+  }
+  &__text-contents {
+  }
+  &__text {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+// contact & twitter
+// page-bottom
+.page-bottom {
+  color: color.$white;
+  &__item {
+    padding: 40px;
+    &--contact {
+      background-color: color.$bg-gray-l;
+    }
+    &--twitter {
+      background-color: color.$black;
+    }
+  }
+  &__button {
+  }
+}
+
+// footer
+.footer {
+  text-align: center;
+  padding: 10px;
+  &__copy {
+    font-size: 11px;
+    font-family: "Noto Sans JP", serif;
+  }
+}
+
+/* TOPへ戻るボタン */
+.top-return {
+  z-index: 500;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+.top-return-button {
+  border-radius: 50px;
+  width: 56px;
+  height: 56px;
+  font-family: "Josefin Sans", "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  border: none;
+  display: none;
+  background-color: color.$bg-dark;
+  color: color.$white;
+}
+/*--------------------------------
+// pc
+--------------------------------*/
+@include breakpoints.mq(pc) {
+  :target {
+    scroll-margin-top: 0;
+  }
+  .wrapper {
+    display: flex;
+  }
+  .header {
+    position: relative;
+
+    flex-basis: 22%;
+    padding: 50px 20px;
+    flex-shrink: 0; /* 必要に応じて幅の縮小を防ぐ */
+
+    &__container {
+      margin: 0 auto;
+      position: sticky;
+      top: 50px;
+      //
+      // ロゴを中央揃えするため
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      //
+    }
+
+    &__logo {
+      font-size: 30px;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      margin: 0 auto;
+    }
+
+    &__menu-button {
+      display: none;
+    }
+    &__contents {
+      display: block;
+      border: none;
+      height: 100vh;
+    }
+  }
+  .main {
+    flex-basis: 78%;
+    flex-grow: 1; /* 余白を埋める */
+  }
+
+  .button {
+    transition: background 0.3s, color 0.3s, opacity 0.3s;
+    &:hover {
+      background-color: color.$white;
+
+      .button__icon-path {
+        fill: color.$bg-dark;
+      }
+      .button__text {
+        color: color.$bg-dark;
+      }
+    }
+    &--bg {
+      color: color.$bg-dark;
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .section {
+    &__inner {
+      max-width: calc(880px + 32px * 2);
+      margin: 0 auto;
+    }
+    &__head {
+      margin-bottom: 24px;
+    }
+    &__head-main {
+      font-size: 56px;
+    }
+    &__head-sub {
+    }
+    &__lead-text {
+    }
+    &__contents {
+    }
+  }
+
+  .fv {
+    &__contents {
+      background: url(../img/bg_fv.png) center center no-repeat;
+      background-size: 100% auto;
+      // bottom: 100px; コンテンツの下から100pxの位置に配置
+      bottom: 100px;
+      left: 0;
+      max-width: 627px;
+      height: 174px;
+      padding-top: 24px;
+      padding-left: 96px;
+    }
+  }
+
+  .service {
+    &__list {
+      display: grid;
+      // 1frのものを3つ横に並べる
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5%;
+    }
+    &__item {
+      & + & {
+        margin-top: 0;
+      }
+    }
+    &__item-img {
+    }
+    &__item-name {
+    }
+    &__item-text {
+    }
+  }
+
+  .works {
+    &__list {
+      display: grid;
+      // 1frのものを3つ横に並べる
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8%;
+    }
+    &__item {
+      & + & {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .about {
+    &__container {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 8%;
+    }
+    &__img {
+      flex-basis: 42%;
+    }
+    &__text-contents {
+      flex-basis: 50%;
+    }
+  }
+
+  .flow {
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    &__item {
+      & + & {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .message {
+    &__container {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 8%;
+    }
+    &__img {
+      flex-basis: 42%;
+    }
+    &__text-contents {
+      flex-basis: 50%;
+    }
+  }
+
+  .page-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    &__item {
+      padding: 54px 10px;
+    }
+  }
+}
+
+/*--------------------------------
+// tb
+--------------------------------*/
+@include breakpoints.mq(tb) {
+  :target {
+    scroll-margin-top: 0;
+  }
+  .section {
+    &__head-main {
+      font-size: 34px;
+    }
+    &__head-sub {
+    }
+  }
+
+  .fv {
+    &__contents {
+      bottom: 50%;
+      transform: translateY(50%);
+    }
+  }
+
+  .flow {
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 16px;
+    }
+    &__item {
+    }
+  }
+}
